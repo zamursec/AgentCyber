@@ -1,0 +1,24 @@
+NyxCyber develop zamur
+Copyright (c) 2026 zamur
+
+This product is a source fork of OpenCode.
+
+OpenCode
+Copyright (c) 2025 opencode
+https://github.com/anomalyco/opencode
+Licensed under the MIT License. See LICENSE.
+
+The fork keeps the upstream MIT license and copyright notice. Changes made for
+NyxCyber include:
+
+- Rebranding the package (`zamursec`), CLI (`nyxcyber`) and user-facing display
+  name ("NyxCyber develop zamur"), including TUI titles and wordmarks.
+- Moving global state, configuration and cache paths from `opencode` to
+  `nyxcyber`.
+- Adding the BNyCyber request gateway (`packages/bnyxcyber`) and rewriting
+  OpenCode-hosted model base URLs to that gateway at runtime.
+- Disabling the upstream self-updater so this fork updates from its own
+  repository.
+
+NyxCyber is not affiliated with, endorsed by, or supported by the OpenCode
+team. OpenCode and its marks belong to their respective owners.

@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gateway:
+    name: BNyCyber gateway
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Test the gateway
+        run: bun test
+        working-directory: packages/bnyxcyber
+      - name: Check the CLI identity and help
+        run: |
+          bun run --cwd packages/cli src/index.ts --version
+          bun run --cwd packages/cli src/index.ts --help > /dev/null

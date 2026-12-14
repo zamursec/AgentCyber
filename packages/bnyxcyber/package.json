@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@zamur/bnyxcyber",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "BNyxCyber — local request gateway for NyxCyber develop zamur",
+  "exports": {
+    ".": "./src/server.ts"
+  },
+  "bin": {
+    "bnyxcyber": "./src/cli.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/cli.ts",
+    "test": "bun test",
+    "typecheck": "bun check --no-script -b"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@tsconfig/bun": "catalog:",
+    "@typescript/native": "catalog:"
+  }
+}
