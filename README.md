@@ -1,7 +1,18 @@
-<p align="center">
-  <strong>NyxCyber develop zamur</strong><br/>
-  <sub>a source fork of OpenCode, with the BNyCyber request gateway</sub>
-</p>
+<div align="center">
+  <img src="docs/assets/hero.png" alt="NyxCyber" width="100%" />
+
+  <h1>NyxCyber</h1>
+
+  <p><strong>NyxCyber develop zamur</strong> — a source fork of OpenCode with the BNyCyber request gateway.</p>
+
+  <p>
+    <a href="https://github.com/zamursec/AgentCyber/actions/workflows/ci.yml"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/zamursec/AgentCyber/ci.yml?branch=main&label=ci&logo=github" /></a>
+    <a href="https://github.com/zamursec/AgentCyber/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/zamursec/AgentCyber?label=release" /></a>
+    <img alt="platforms" src="https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-2f81f7" />
+    <img alt="built with bun" src="https://img.shields.io/badge/runtime-bun-1f6feb?logo=bun" />
+    <img alt="license" src="https://img.shields.io/badge/license-MIT-3fb950" />
+  </p>
+</div>
 
 ---
 
@@ -12,6 +23,101 @@ addressed to **BNyxCyber**, a local gateway that adds the NyxCyber request ident
 - Upstream: `anomalyco/opencode` 2.5.1, MIT licensed.
 - This repository: `zamursec` 0.1.0, MIT licensed.
 - Updater: disabled by default. This fork updates from its own Git repository, not from OpenCode releases.
+
+## Install
+
+One line — downloads the release build for your platform, checks its SHA-256 and adds `nyxcyber` to your `PATH`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/zamursec/AgentCyber/main/install | bash
+```
+
+Pin a release, or install a binary you built yourself:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/zamursec/AgentCyber/main/install | bash -s -- --version 0.1.0
+./install --binary ./packages/cli/dist/zamursec-linux-arm64/bin/opencode
+```
+
+| Option | What it does |
+| --- | --- |
+| `-v, --version <ver>` | Install a specific release instead of the latest |
+| `-b, --binary <path>` | Install a local binary, no network needed |
+| `--no-modify-path` | Do not touch your shell profile |
+| `NYXCYBER_INSTALL_DIR` | Install somewhere other than `~/.nyxcyber/bin` |
+
+The installer picks the right archive automatically (glibc vs musl, AVX2 baseline, arm64 vs x64) and prints clear
+instructions when a platform cannot be supported natively.
+
+<img src="docs/assets/install.png" alt="NyxCyber installer output" width="100%" />
+
+## From source
+
+Requires [Bun](https://bun.sh) 1.4.4 or newer.
+
+```sh
+git clone https://github.com/zamursec/AgentCyber.git AgentCyber
+cd AgentCyber
+bun install
+bun run nyxcyber
+```
+
+Useful commands:
+
+```sh
+bun run nyxcyber --version          # nyxcyber vlocal
+bun run nyxcyber models             # list available models
+bun run nyxcyber serve              # background-style server, prints URL + password
+bun run gateway                     # run BNyCyber on its own
+```
+
+The `nyxcyber` bin wrapper (`packages/cli/bin/nyxcyber.cjs`) resolves, in order: `NYXCYBER_BIN_PATH`, this
+checkout's `packages/cli/src/index.ts`, a cached binary, then an installed platform package. In a source checkout
+the second option is used, so the CLI always runs this fork rather than an upstream binary.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="58%"><img src="docs/assets/tui.png" alt="NyxCyber TUI" /></td>
+    <td width="42%"><img src="docs/assets/gateway.png" alt="BNyxCyber gateway and model list" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>the NyxCyber TUI, running against BNyCyber</sub></td>
+    <td align="center"><sub>the local gateway, its health check, and the models it serves</sub></td>
+  </tr>
+</table>
+
+## Platforms
+
+Prebuilt binaries are published on the [releases page](https://github.com/zamursec/AgentCyber/releases) for every
+target below. Linux archives are `.tar.gz`, macOS and Windows archives are `.zip`.
+
+| Platform | Architectures | Archive |
+| --- | --- | --- |
+| Linux (glibc) | x64, x64-baseline, arm64 | `nyxcyber-linux-<arch>.tar.gz` |
+| Linux (musl) | x64, x64-baseline, arm64 | `nyxcyber-linux-<arch>-musl.tar.gz` |
+| macOS | arm64, x64, x64-baseline | `nyxcyber-darwin-<arch>.zip` |
+| Windows | x64, x64-baseline, arm64 | `nyxcyber-windows-<arch>.zip` |
+
+A `-baseline` build is for x64 CPUs without AVX2. Each release also ships `SHA256SUMS`.
+
+Release assets are unsigned: on macOS allow the binary in **System Settings → Privacy & Security** the first time
+it runs, and on Windows confirm the SmartScreen prompt.
+
+### Android and Termux
+
+Android uses bionic libc, so the native Linux binaries cannot run directly in Termux. The installer detects
+Termux and stops with instructions instead of downloading an unusable file. Use a proot distribution:
+
+```sh
+pkg install proot-distro
+proot-distro install debian
+proot-distro login debian
+# inside Debian
+curl -fsSL https://raw.githubusercontent.com/zamursec/AgentCyber/main/install | bash
+nyxcyber
+```
 
 ## How requests flow
 
@@ -40,34 +146,6 @@ path and the streaming response, so free OpenCode models keep working:
 The server process starts the gateway before providers are built, so source runs, `nyxcyber serve`, and the TUI all
 use it without extra setup. Set `NYXCYBER_GATEWAY=off` to talk to the upstream hosts directly while debugging.
 
-## Requirements
-
-- [Bun](https://bun.sh) 1.4.4 or newer (`bun --version`)
-- Node.js 20+ only if you use the `nyxcyber` launcher script
-- Linux, macOS, or Windows
-
-## Run from source
-
-```sh
-git clone <your-repository-url> AgentCyber
-cd AgentCyber
-bun install
-bun run nyxcyber
-```
-
-Useful commands:
-
-```sh
-bun run nyxcyber --version          # nyxcyber vlocal
-bun run nyxcyber models             # list available models
-bun run nyxcyber serve              # background-style server, prints URL + password
-bun run gateway                     # run BNyCyber on its own
-```
-
-The `nyxcyber` bin wrapper (`packages/cli/bin/nyxcyber.cjs`) resolves, in order: `NYXCYBER_BIN_PATH`, this
-checkout's `packages/cli/src/index.ts`, a cached binary, then an installed platform package. In a source checkout
-the second option is used, so the CLI always runs this fork rather than an upstream binary.
-
 ## BNyCyber gateway
 
 The gateway lives in `packages/bnyxcyber` and has no runtime dependency outside Bun.
@@ -86,7 +164,7 @@ Health check:
 curl http://127.0.0.1:4090/health
 ```
 
-Point it at a real BNyxxCyber server by changing one variable:
+Point it at a real BNyCyber server by changing one variable:
 
 ```sh
 BNYXCYBER_BASE_URL=https://bnyx.example.com bun run nyxcyber
@@ -111,6 +189,18 @@ BNYXCYBER_BASE_URL=https://bnyx.example.com bun run nyxcyber
 The gateway binds to loopback by default. Do not expose it publicly: it forwards model credentials and responses.
 If you change `BNYXCYBER_HOST`, put your own authentication in front of it or set `BNYXCYBER_UPSTREAM_TOKEN`.
 
+## Releasing
+
+Pushing a tag builds every target on GitHub Actions, packages the archives with `packages/cli/script/release-assets.ts`
+and publishes them to a GitHub Release:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The same workflow can be started by hand from the Actions tab (`release` → **Run workflow**).
+
 ## What changed from OpenCode
 
 - Package/CLI identity: `zamursec`, `nyxcyber`, display name **NyxCyber develop zamur**.
@@ -120,6 +210,7 @@ If you change `BNYXCYBER_HOST`, put your own authentication in front of it or se
 - All `opencode.ai` model base URLs are rewritten to the local gateway.
 - The upstream self-updater is disabled; update from this repository instead.
 - Added `packages/bnyxcyber` with the gateway, CLI and tests.
+- Added a fork installer (`install`), release workflow and platform archives.
 
 Internal TypeScript package names (`@opencode/core`, `@opencode/cli`, ...) and provider IDs are intentionally kept so
 upstream merges and compatibility work. They are not the published product identity.
