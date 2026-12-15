@@ -47,7 +47,7 @@ jobs:
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Building NyxCyber $version"
+          echo "Building Nyxdeck $version"
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
@@ -81,7 +81,7 @@ jobs:
       - name: Upload assets
         uses: actions/upload-artifact@v4
         with:
-          name: nyxcyber-assets
+          name: nyxdeck-assets
           path: packages/cli/dist/assets
           if-no-files-found: error
           retention-days: 7
@@ -108,7 +108,7 @@ jobs:
       - name: Download assets
         uses: actions/download-artifact@v4
         with:
-          name: nyxcyber-assets
+          name: nyxdeck-assets
           path: assets
 
       - name: Create the release
@@ -120,7 +120,7 @@ jobs:
           set -euo pipefail
           tag="v$VERSION"
           cat > notes.md <<EOF
-          NyxCyber **v$VERSION** — a source fork of OpenCode with the BNyCyber request gateway.
+          Nyxdeck **v$VERSION** — a red-team security testing workbench with the BNyxDeck request gateway.
 
           ### Install
 
@@ -129,7 +129,7 @@ jobs:
           \`\`\`
 
           Pin this release with \`... | bash -s -- --version $VERSION\`, or download the archive for your
-          platform below, unpack it, and run \`./opencode\` (the binary installs itself as \`nyxcyber\`).
+          platform below, unpack it, and run \`./nyxdeck\`.
 
           ### Platforms
 
@@ -156,7 +156,7 @@ jobs:
             gh release edit "$tag" --notes-file notes.md
           else
             gh release create "$tag" assets/* \
-              --title "NyxCyber v$VERSION" \
+              --title "Nyxdeck v$VERSION" \
               --notes-file notes.md \
               --target "$(git rev-parse HEAD)"
           fi

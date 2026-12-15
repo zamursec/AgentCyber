@@ -18,7 +18,7 @@ import { NativeArch } from "../../../script/native-arch"
 import { bundledModelsSnapshot, modelsSnapshotPlugin } from "../../core/script/models-snapshot"
 
 const dir = path.resolve(import.meta.dirname, "..")
-const binary = "opencode"
+const binary = "nyxdeck"
 const outdir = path.resolve(
   dir,
   process.argv.find((arg) => arg.startsWith("--outdir="))?.slice("--outdir=".length) ?? "dist",
@@ -197,7 +197,7 @@ export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`
     },
   }
   const target = targetName(item)
-  const name = `zamursec-${target.slice(binary.length + 1)}`
+  const name = `nyxdeck-${target.slice(binary.length + 1)}`
   const executablePath = await compileExecutable(item)
   console.log(`building ${name}`)
   const result = await Bun.build({
@@ -240,7 +240,7 @@ export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`
     },
     define: {
       OPENCODE_VERSION: `'${Script.version}'`,
-      OPENCODE_CLI_NAME: "'nyxcyber'",
+      OPENCODE_CLI_NAME: "'nyxdeck'",
       OPENCODE_CHANNEL: `'${Script.channel}'`,
       OPENCODE_ARTIFACT: `'cli'`,
       ...(highlights ? { OPENCODE_RELEASE_HIGHLIGHTS: JSON.stringify(highlights) } : {}),

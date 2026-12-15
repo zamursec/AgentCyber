@@ -17,8 +17,12 @@ import { useExit } from "../context/exit"
 import { FadeInText } from "../component/fade-in-text"
 
 const placeholder = {
-  normal: ["Fix a TODO in the codebase", "What is the tech stack of this project?", "Fix broken tests"],
-  shell: ["ls -la", "git status", "pwd"],
+  normal: [
+    "Map the attack surface of this repository",
+    "Review this API handler for auth bypass",
+    "Write a fuzzing harness for this parser",
+  ],
+  shell: ["ls -la", "git log --oneline -20", "nmap -sV 10.0.0.0/24"],
 }
 
 export function Home() {
@@ -32,6 +36,7 @@ export function Home() {
   const data = useData()
   const location = useLocation()
   const dimensions = useTerminalDimensions()
+  const theme = useTheme()
   const [logoWidth, setLogoWidth] = createSignal(0)
   // Global MCP elicitations can arrive without a session route, so keep them reachable from Home.
   const currentLocation = () => route.location ?? data.location.default()
@@ -99,6 +104,8 @@ export function Home() {
         >
           <Logo />
         </box>
+        <box height={1} flexShrink={0} />
+        <text fg={theme.text.muted}>red team workbench</text>
         <box height={1} flexShrink={0} />
         <UpdateNotification width={logoWidth()} />
         <box width="100%" maxWidth={75} zIndex={1000} paddingTop={1} flexShrink={0} position="relative">

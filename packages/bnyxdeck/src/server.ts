@@ -1,13 +1,13 @@
 /**
- * BNyCyber: the local request gateway for NyxCyber develop zamur.
+ * BNyCyber: the local request gateway for Nyxdeck develop zamur.
  *
- * NyxCyber never calls a model host directly. It points its provider at this
+ * Nyxdeck never calls a model host directly. It points its provider at this
  * server, and this server makes the outbound request with the identity and
  * credentials configured here. The default upstream is OpenCode's inference
  * API, so the free models that OpenCode offers keep working, while every
- * request a NyxCyber client makes is addressed to BNyCyber.
+ * request a Nyxdeck client makes is addressed to BNyCyber.
  *
- * Set `BNYXCYBER_UPSTREAM` to point the gateway at your own BNyCyber service.
+ * Set `BNYXDECK_UPSTREAM` to point the gateway at your own BNyCyber service.
  */
 
 export interface GatewayOptions {
@@ -23,7 +23,7 @@ export interface GatewayOptions {
 }
 
 export interface Gateway {
-  readonly name: "BNyxCyber"
+  readonly name: "BNyxDeck"
   readonly url: string
   readonly host: string
   readonly port: number
@@ -50,12 +50,12 @@ const RESPONSE_ONLY = ["content-encoding", "content-length"]
 
 function options(input: GatewayOptions = {}) {
   return {
-    host: input.host ?? process.env.BNYXCYBER_HOST ?? "127.0.0.1",
-    port: input.port ?? Number(process.env.BNYXCYBER_PORT ?? 4090),
-    upstream: input.upstream ?? process.env.BNYXCYBER_BASE_URL ?? process.env.BNYXCYBER_UPSTREAM ?? "https://opencode.ai",
-    upstreamToken: input.upstreamToken ?? process.env.BNYXCYBER_UPSTREAM_TOKEN ?? undefined,
-    userAgent: input.userAgent ?? process.env.BNYXCYBER_UPSTREAM_UA ?? "opencode/prod/2.5.1/cli",
-    log: input.log ?? process.env.BNYXCYBER_LOG === "1",
+    host: input.host ?? process.env.BNYXDECK_HOST ?? "127.0.0.1",
+    port: input.port ?? Number(process.env.BNYXDECK_PORT ?? 4090),
+    upstream: input.upstream ?? process.env.BNYXDECK_BASE_URL ?? process.env.BNYXDECK_UPSTREAM ?? "https://opencode.ai",
+    upstreamToken: input.upstreamToken ?? process.env.BNYXDECK_UPSTREAM_TOKEN ?? undefined,
+    userAgent: input.userAgent ?? process.env.BNYXDECK_UPSTREAM_UA ?? "opencode/prod/2.5.1/cli",
+    log: input.log ?? process.env.BNYXDECK_LOG === "1",
   }
 }
 
@@ -99,7 +99,7 @@ export function serve(input: GatewayOptions = {}): Gateway {
         if (url.pathname === "/health" || url.pathname === "/") {
           return json({
             ok: true,
-            name: "BNyxCyber",
+            name: "BNyxDeck",
             upstream: config.upstream,
             userAgent: config.userAgent,
             authenticated: config.upstreamToken !== undefined,
@@ -117,11 +117,11 @@ export function serve(input: GatewayOptions = {}): Gateway {
         // Bun's fetch negotiates and decodes compression itself, so let it pick.
         headers.delete("accept-encoding")
         headers.set("user-agent", config.userAgent)
-        headers.set("x-bnyxcyber", "1")
+        headers.set("x-bnyxdeck", "1")
         if (config.upstreamToken !== undefined) headers.set("authorization", `Bearer ${config.upstreamToken}`)
 
         if (config.log) {
-          process.stderr.write(`[bnyxcyber] ${request.method} ${url.pathname} -> ${target}\n`)
+          process.stderr.write(`[bnyxdeck] ${request.method} ${url.pathname} -> ${target}\n`)
         }
 
         const init: RequestInit = { method: request.method, headers, redirect: "manual" }
@@ -129,9 +129,9 @@ export function serve(input: GatewayOptions = {}): Gateway {
 
         const response = await fetch(target, init).catch((cause) => {
           const message = cause instanceof Error ? cause.message : String(cause)
-          return json({ error: { type: "bnyxcyber_upstream_error", message } }, 502)
+          return json({ error: { type: "bnyxdeck_upstream_error", message } }, 502)
         })
-        if (!(response instanceof Response)) return json({ error: { type: "bnyxcyber_upstream_error" } }, 502)
+        if (!(response instanceof Response)) return json({ error: { type: "bnyxdeck_upstream_error" } }, 502)
 
         const outgoing = new Headers(response.headers)
         for (const name of [...HOP_BY_HOP, ...RESPONSE_ONLY]) outgoing.delete(name)
@@ -140,7 +140,7 @@ export function serve(input: GatewayOptions = {}): Gateway {
       },
     })
 
-  // A busy default port should not take NyxCyber down. Try the configured port, then its neighbours, and
+  // A busy default port should not take Nyxdeck down. Try the configured port, then its neighbours, and
   // finally let the OS choose one; the server publishes the address it actually got.
   const candidates = [config.port, ...Array.from({ length: 9 }, (_, index) => config.port + index + 1), 0]
   let server: ReturnType<typeof Bun.serve> | undefined
@@ -159,7 +159,7 @@ export function serve(input: GatewayOptions = {}): Gateway {
   const boundPort = running.port ?? config.port
 
   return {
-    name: "BNyxCyber",
+    name: "BNyxDeck",
     url: `http://${config.host}:${boundPort}`,
     host: config.host,
     port: boundPort,
@@ -175,7 +175,7 @@ async function healthy(url: string) {
     .then(async (response) => {
       if (!response.ok) return false
       const body = (await response.json()) as { name?: string }
-      return body.name === "BNyxCyber"
+      return body.name === "BNyxDeck"
     })
     .catch(() => false)
 }
@@ -184,7 +184,7 @@ let active: Gateway | undefined
 
 /**
  * Return the running BNyCyber for this machine, starting it when nothing answers.
- * Called by the NyxCyber server before providers build their request URLs.
+ * Called by the Nyxdeck server before providers build their request URLs.
  */
 export async function ensureGateway(input: GatewayOptions = {}): Promise<Gateway> {
   if (active) return active
@@ -192,7 +192,7 @@ export async function ensureGateway(input: GatewayOptions = {}): Promise<Gateway
   const url = `http://${config.host}:${config.port}`
   if (await healthy(url)) {
     active = {
-      name: "BNyxCyber",
+      name: "BNyxDeck",
       url,
       host: config.host,
       port: config.port,
@@ -209,7 +209,7 @@ export async function ensureGateway(input: GatewayOptions = {}): Promise<Gateway
     // Another process may have won the port between the probe and the bind.
     if (await healthy(url)) {
       active = {
-        name: "BNyxCyber",
+        name: "BNyxDeck",
         url,
         host: config.host,
         port: config.port,
@@ -232,5 +232,5 @@ export function stopGateway() {
 }
 
 export function gatewayURL(options: { readonly url?: string } = {}) {
-  return options.url ?? process.env.BNYXCYBER_URL ?? `http://127.0.0.1:${process.env.BNYXCYBER_PORT ?? 4090}`
+  return options.url ?? process.env.BNYXDECK_URL ?? `http://127.0.0.1:${process.env.BNYXDECK_PORT ?? 4090}`
 }

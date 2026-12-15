@@ -18,18 +18,18 @@ await mkdir(archiveDir, { recursive: true })
 await packDistribution({
   root,
   name: pkg.name,
-  command: "nyxcyber",
-  binary: "opencode",
-  packagePrefix: "zamursec-",
+  command: "nyxdeck",
+  binary: "nyxdeck",
+  packagePrefix: "nyxdeck-",
   archive: (target) => target.startsWith("linux-"),
 })
 if (existsSync(path.join(root, "node"))) {
   await packDistribution({
     root: path.join(root, "node"),
-    name: "zamursec-node",
-    command: "nyxcyber-node",
+    name: "nyxdeck-node",
+    command: "nyxdeck-node",
     binary: "opencode2-node",
-    packagePrefix: "zamursec-node-",
+    packagePrefix: "nyxdeck-node-",
     archive: () => true,
   })
 }

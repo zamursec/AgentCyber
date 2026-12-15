@@ -30,15 +30,15 @@ function run(target, args, cwd) {
   })
 }
 
-const envPath = process.env.NYXCYBER_BIN_PATH ?? process.env.OPENCODE_BIN_PATH
+const envPath = process.env.NYXDECK_BIN_PATH ?? process.env.OPENCODE_BIN_PATH
 const scriptDir = path.dirname(fs.realpathSync(__filename))
 const command = path.basename(__filename).replace(/\.cjs$/, "")
-const nodeBuild = command === "nyxcyber-node"
-const sourceCommand = nodeBuild ? "opencode2-node" : "opencode"
+const nodeBuild = command === "nyxdeck-node"
+const sourceCommand = nodeBuild ? "opencode2-node" : "nyxdeck"
 const cached = path.join(scriptDir, `.${command}`)
 const platform = { darwin: "darwin", linux: "linux", win32: "windows" }[os.platform()] || os.platform()
 const arch = { x64: "x64", arm64: "arm64", arm: "arm" }[os.arch()] || os.arch()
-const base = `zamursec-${nodeBuild ? "node-" : ""}` + platform + "-" + arch
+const base = `nyxdeck-${nodeBuild ? "node-" : ""}` + platform + "-" + arch
 const binary = platform === "windows" ? `${sourceCommand}.exe` : sourceCommand
 
 function supportsAvx2() {
@@ -130,14 +130,14 @@ if (!resolved) {
   console.error(
     `It seems that your package manager failed to install the right ${command} CLI package. Try manually installing ` +
       names.map((name) => `"${name}"`).join(" or ") +
-      ` package, or set NYXCYBER_BIN_PATH to a NyxCyber binary.`,
+      ` package, or set NYXDECK_BIN_PATH to a Nyxdeck binary.`,
   )
   process.exit(1)
 }
 if (resolved.endsWith(".ts")) {
   // A source checkout runs TypeScript directly. Use Bun (or an explicit override), not Node, and start in the CLI
   // package so its own node_modules resolve the TUI's optional peer dependencies.
-  run(process.env.NYXCYBER_BUN ?? "bun", ["run", resolved, ...process.argv.slice(2)], path.join(scriptDir, ".."))
+  run(process.env.NYXDECK_BUN ?? "bun", ["run", resolved, ...process.argv.slice(2)], path.join(scriptDir, ".."))
 } else {
   run(resolved, process.argv.slice(2))
 }

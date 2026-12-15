@@ -142,9 +142,9 @@ export function decodePolicy(text: string): Policy | undefined {
 }
 
 const make = Effect.gen(function* () {
-  // This is a source fork. Upstream's updater would replace NyxCyber with OpenCode, so it never runs unless the
+  // This is a source fork. Upstream's updater would replace Nyxdeck with OpenCode, so it never runs unless the
   // operator explicitly opts in while testing upstream behavior.
-  const updateDisabled = process.env.NYXCYBER_UPDATE !== "opencode"
+  const updateDisabled = process.env.NYXDECK_UPDATE !== "opencode"
   const fs = yield* FileSystem.FileSystem
   const global = yield* Global.Service
   const appProcess = yield* AppProcess.Service
@@ -656,7 +656,7 @@ const make = Effect.gen(function* () {
   const apply = Effect.fn("cli.updater.apply")(function* (version: string) {
     if (updateDisabled)
       return yield* Effect.fail(
-        new Error("NyxCyber is updated from its source repository. Pull the repository and rebuild."),
+        new Error("Nyxdeck is updated from its source repository. Pull the repository and rebuild."),
       )
     if (yield* install(version)) return
     const error = yield* managed(version)
@@ -673,7 +673,7 @@ const make = Effect.gen(function* () {
     if (updateDisabled)
       return {
         type: "unavailable" as const,
-        message: "NyxCyber updates come from its own Git repository. Pull the repository and rebuild.",
+        message: "Nyxdeck updates come from its own Git repository. Pull the repository and rebuild.",
       }
     if (OPENCODE_LOCAL)
       return {

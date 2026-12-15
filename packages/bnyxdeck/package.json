@@ -1,15 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@zamur/bnyxcyber",
-  "version": "0.1.0",
+  "name": "@zamur/bnyxdeck",
+  "version": "0.2.0",
   "type": "module",
   "license": "MIT",
-  "description": "BNyxCyber — local request gateway for NyxCyber develop zamur",
+  "description": "BNyxDeck \u2014 local request gateway for Nyxdeck",
   "exports": {
     ".": "./src/server.ts"
   },
   "bin": {
-    "bnyxcyber": "./src/cli.ts"
+    "bnyxdeck": "./src/cli.ts"
   },
   "scripts": {
     "dev": "bun run src/cli.ts",

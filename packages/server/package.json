@@ -35,7 +35,7 @@
     "@opencode/schema": "workspace:*",
     "@opencode/simulation": "workspace:*",
     "@opencode/util": "workspace:*",
-    "@zamur/bnyxcyber": "workspace:*",
+    "@zamur/bnyxdeck": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

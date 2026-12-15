@@ -9,12 +9,12 @@ import { roots } from "#global-roots"
 import { Flock } from "./flock.js"
 import { makeGlobalNode } from "./effect/app-node.js"
 
-const app = "nyxcyber"
+const app = "nyxdeck"
 const { data, cache, config, state, tmp } = roots(app)
 
 const paths = {
   get home() {
-    return process.env.NYXCYBER_TEST_HOME ?? process.env.OPENCODE_TEST_HOME ?? os.homedir()
+    return process.env.NYXDECK_TEST_HOME ?? process.env.OPENCODE_TEST_HOME ?? os.homedir()
   },
   data,
   bin: path.join(cache, "bin"),

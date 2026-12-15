@@ -502,8 +502,8 @@ export const OpencodePlugin = define<
         })
       }
     })
-    // NyxCyber routes every OpenCode model request through BNyCyber. The server process starts that gateway before
-    // this plugin loads, and `NYXCYBER_GATEWAY=off` keeps the upstream URLs for debugging.
+    // Nyxdeck routes every OpenCode model request through BNyCyber. The server process starts that gateway before
+    // this plugin loads, and `NYXDECK_GATEWAY=off` keeps the upstream URLs for debugging.
     const gateway = localGateway()
     if (gateway) {
       yield* Effect.logInfo("routing OpenCode model requests through BNyCyber", { gateway })
@@ -514,8 +514,8 @@ export const OpencodePlugin = define<
           const baseURL = throughGateway(current, gateway)
           if (baseURL === current) continue
           providers.update(item.provider.id, (provider) => {
-            if (provider.id === Provider.ID.opencode) provider.name = "BNyxCyber"
-            if (provider.id === "opencode-go") provider.name = "BNyxCyber Go"
+            if (provider.id === Provider.ID.opencode) provider.name = "BNyxDeck"
+            if (provider.id === "opencode-go") provider.name = "BNyxDeck Go"
             provider.settings = { ...provider.settings, baseURL }
           })
         }
@@ -909,11 +909,11 @@ function send(http: HttpClient.HttpClient, url: string, body: Record<string, str
 
 /**
  * BNyCyber's address, or undefined when the gateway is disabled. The server process starts the gateway and
- * publishes its real address as `NYXCYBER_GATEWAY_URL`; the default matches the gateway's own default port.
+ * publishes its real address as `NYXDECK_GATEWAY_URL`; the default matches the gateway's own default port.
  */
 function localGateway() {
-  if (process.env.NYXCYBER_GATEWAY === "off") return
-  return (process.env.NYXCYBER_GATEWAY_URL ?? process.env.BNYXCYBER_URL ?? "http://127.0.0.1:4090").replace(/\/+$/, "")
+  if (process.env.NYXDECK_GATEWAY === "off") return
+  return (process.env.NYXDECK_GATEWAY_URL ?? process.env.BNYXDECK_URL ?? "http://127.0.0.1:4090").replace(/\/+$/, "")
 }
 
 /**

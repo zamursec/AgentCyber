@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# NyxCyber installer — downloads a release build of the nyxcyber CLI from GitHub Releases.
+# Nyxdeck installer — downloads a release build of the nyxdeck CLI from GitHub Releases.
 #
 #   curl -fsSL https://raw.githubusercontent.com/zamursec/AgentCyber/main/install | bash
 #   curl -fsSL ... | bash -s -- --version 0.1.0
-#   ./install --binary ./packages/cli/dist/zamursec-linux-arm64/bin/opencode
+#   ./install --binary ./packages/cli/dist/nyxdeck-linux-arm64/bin/opencode
 #
 # The script never needs network access when --binary points at a local build.
 set -euo pipefail
 
-APP="nyxcyber"
+APP="nyxdeck"
 REPO="zamursec/AgentCyber"
-INSTALL_DIR="${NYXCYBER_INSTALL_DIR:-$HOME/.nyxcyber/bin}"
+INSTALL_DIR="${NYXDECK_INSTALL_DIR:-$HOME/.nyxdeck/bin}"
 
 MUTED='\033[0;2m'
 RED='\033[0;31m'
@@ -22,7 +22,7 @@ NC='\033[0m'
 
 usage() {
     cat <<EOF
-${BOLD}NyxCyber installer${NC}
+${BOLD}Nyxdeck installer${NC}
 
 Usage: install [options]
 
@@ -33,12 +33,12 @@ Options:
         --no-modify-path    Do not add ${INSTALL_DIR} to your shell configuration
 
 Environment:
-    NYXCYBER_INSTALL_DIR    Directory for the binary (default: ~/.nyxcyber/bin)
+    NYXDECK_INSTALL_DIR    Directory for the binary (default: ~/.nyxdeck/bin)
 
 Examples:
     curl -fsSL https://raw.githubusercontent.com/${REPO}/main/install | bash
     curl -fsSL https://raw.githubusercontent.com/${REPO}/main/install | bash -s -- --version 0.1.0
-    ./install --binary ./packages/cli/dist/zamursec-linux-arm64/bin/opencode
+    ./install --binary ./packages/cli/dist/nyxdeck-linux-arm64/bin/opencode
 EOF
 }
 
@@ -174,7 +174,7 @@ print_termux_help() {
     say ""
     say "${ORANGE}${BOLD}Android / Termux detected${NC}"
     say ""
-    say "NyxCyber ships native Linux binaries linked against glibc or musl. Android uses"
+    say "Nyxdeck ships native Linux binaries linked against glibc or musl. Android uses"
     say "bionic libc, so those binaries cannot run in Termux directly."
     say ""
     say "Run it inside a proot distribution instead:"
@@ -184,7 +184,7 @@ print_termux_help() {
     say "  ${CYAN}proot-distro login debian${NC}"
     say "  ${MUTED}# inside Debian${NC}"
     say "  ${CYAN}curl -fsSL https://raw.githubusercontent.com/$REPO/main/install | bash${NC}"
-    say "  ${CYAN}nyxcyber${NC}"
+    say "  ${CYAN}nyxdeck${NC}"
     say ""
     say "Details: https://github.com/$REPO#android-and-termux"
 }
@@ -232,17 +232,17 @@ install_from_release() {
     tmpdir=$(mktemp -d)
     trap 'rm -rf "${tmpdir:-}"' EXIT
 
-    archive="$tmpdir/nyxcyber-$target.$ext"
-    if ! download "$base/nyxcyber-$target.$ext" "$archive"; then
+    archive="$tmpdir/nyxdeck-$target.$ext"
+    if ! download "$base/nyxdeck-$target.$ext" "$archive"; then
         say ""
         say "${ORANGE}No release asset for $target yet.${NC}"
         say ""
-        say "You can still build this fork locally:"
+        say "You can still build it locally:"
         say ""
         say "  ${CYAN}git clone https://github.com/$REPO.git AgentCyber${NC}"
         say "  ${CYAN}cd AgentCyber${NC}"
         say "  ${CYAN}bun install${NC}"
-        say "  ${CYAN}bun run nyxcyber${NC}"
+        say "  ${CYAN}bun run nyxdeck${NC}"
         say ""
         exit 1
     fi
@@ -253,11 +253,11 @@ install_from_release() {
     mkdir -p "$INSTALL_DIR"
     if [[ "$ext" == "tar.gz" ]]; then
         tar -xzf "$archive" -C "$tmpdir"
-        install -m 0755 "$tmpdir/opencode" "$INSTALL_DIR/$APP"
+        install -m 0755 "$tmpdir/nyxdeck" "$INSTALL_DIR/$APP"
     else
         command -v unzip >/dev/null 2>&1 || fail "unzip is required for $target"
         unzip -q -o "$archive" -d "$tmpdir"
-        install -m 0755 "$tmpdir/opencode.exe" "$INSTALL_DIR/$APP.exe"
+        install -m 0755 "$tmpdir/nyxdeck.exe" "$INSTALL_DIR/$APP.exe"
     fi
     say "  ${MUTED}installed to $INSTALL_DIR${NC}"
 }
@@ -296,7 +296,7 @@ add_to_path() {
             touched=1
             continue
         fi
-        printf '\n# NyxCyber\n%s\n' "$line" >> "$file"
+        printf '\n# Nyxdeck\n%s\n' "$line" >> "$file"
         say "  ${MUTED}added $INSTALL_DIR to $file${NC}"
         touched=1
     done
@@ -331,15 +331,15 @@ main() {
 
     say ""
     if [[ -x "$resolved" ]]; then
-        say "${GREEN}${BOLD}nyxcyber is ready${NC} — $("$resolved" --version 2>/dev/null || echo "$resolved")"
+        say "${GREEN}${BOLD}nyxdeck is ready${NC} — $("$resolved" --version 2>/dev/null || echo "$resolved")"
     else
-        say "${GREEN}${BOLD}nyxcyber is ready${NC}"
+        say "${GREEN}${BOLD}nyxdeck is ready${NC}"
     fi
     say ""
     say "Next steps:"
-    say "  ${CYAN}nyxcyber${NC}              start the TUI (the gateway starts with it)"
-    say "  ${CYAN}nyxcyber models${NC}       list the models this build offers"
-    say "  ${CYAN}nyxcyber auth${NC}         connect an account if the free tier is used up"
+    say "  ${CYAN}nyxdeck${NC}              start the TUI (the gateway starts with it)"
+    say "  ${CYAN}nyxdeck models${NC}       list the models this build offers"
+    say "  ${CYAN}nyxdeck auth${NC}         connect an account if the free tier is used up"
     say ""
     say "New shells pick up ${CYAN}$INSTALL_DIR${NC} automatically; for this one run:"
     say "  ${CYAN}export PATH=\"$INSTALL_DIR:\$PATH\"${NC}"

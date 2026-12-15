@@ -668,23 +668,23 @@ function App() {
     if (!terminalTitleEnabled()) return
 
     if (route.data.type === "home") {
-      setTerminalTitle(renderer, "NyxCyber")
+      setTerminalTitle(renderer, "Nyxdeck")
       return
     }
 
     if (route.data.type === "session") {
       const title = session?.title
       if (!title || isFallbackTitle(title)) {
-        setTerminalTitle(renderer, "NyxCyber")
+        setTerminalTitle(renderer, "Nyxdeck")
         return
       }
 
-      setTerminalTitle(renderer, `NC | ${title.length > 40 ? title.slice(0, 37) + "…" : title}`)
+      setTerminalTitle(renderer, `ND | ${title.length > 40 ? title.slice(0, 37) + "…" : title}`)
       return
     }
 
     if (route.data.type === "plugin") {
-      setTerminalTitle(renderer, `NC | ${route.data.name}`)
+      setTerminalTitle(renderer, `ND | ${route.data.name}`)
     }
   })
 
@@ -1196,7 +1196,7 @@ function App() {
         name: "docs.open",
         title: "Open docs",
         run: () => {
-          openUrl("https://opencode.ai/docs").catch(() => {})
+          openUrl("https://github.com/zamursec/AgentCyber#readme").catch(() => {})
           dialog.clear()
         },
         category: "System",

@@ -11,24 +11,24 @@ export default Runtime.handler(
   Commands.commands.upgrade,
   Effect.fn("cli.upgrade")(
     function* (input) {
-      intro("Update NyxCyber")
-      if (process.env.NYXCYBER_UPDATE !== "opencode")
+      intro("Update Nyxdeck")
+      if (process.env.NYXDECK_UPDATE !== "opencode")
         return yield* Effect.fail(
-          new Error("NyxCyber updates come from its source repository. Pull the repository and rebuild."),
+          new Error("Nyxdeck updates come from its source repository. Pull the repository and rebuild."),
         )
       const updater = yield* Updater.Service
       const method = Option.getOrUndefined(input.method) ?? (yield* updater.method())
       if (!method)
         return yield* Effect.fail(
           (yield* updater.managed(Option.getOrUndefined(input.target))) ??
-            new Error("Could not detect the installation method. Pass --method to choose how to update NyxCyber."),
+            new Error("Could not detect the installation method. Pass --method to choose how to update Nyxdeck."),
         )
 
       log.info(`Using method: ${method}`)
       const target = Option.getOrUndefined(input.target) ?? (yield* updater.latest(method))
       const version = target.trim().replace(/^v/, "")
       if (version === OPENCODE_VERSION) {
-        log.warn(`NyxCyber update skipped: ${version} is already installed`)
+        log.warn(`Nyxdeck update skipped: ${version} is already installed`)
         outro("Done")
         return
       }

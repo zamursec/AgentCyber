@@ -7,7 +7,7 @@ afterAll(() => {
   for (const server of servers) server.stop()
 })
 
-describe("BNyxCyber", () => {
+describe("BNyxDeck", () => {
   test("answers health and forwards requests with its own identity", async () => {
     const upstream = Bun.serve({
       port: 0,
@@ -20,7 +20,7 @@ describe("BNyxCyber", () => {
           query: url.search,
           method: request.method,
           userAgent: request.headers.get("user-agent"),
-          marker: request.headers.get("x-bnyxcyber"),
+          marker: request.headers.get("x-bnyxdeck"),
           authorization: request.headers.get("authorization"),
           body,
         })
@@ -36,7 +36,7 @@ describe("BNyxCyber", () => {
     servers.push(gateway)
 
     const health = await fetch(`${gateway.url}/health`).then((response) => response.json())
-    expect(health).toMatchObject({ ok: true, name: "BNyxCyber" })
+    expect(health).toMatchObject({ ok: true, name: "BNyxDeck" })
 
     const response = await fetch(`${gateway.url}/inference/openai/v1/chat/completions?x=1`, {
       method: "POST",
@@ -87,7 +87,7 @@ describe("BNyxCyber", () => {
 
     expect(gateway.port).not.toBe(blocker.port)
     const health = await fetch(`${gateway.url}/health`).then((response) => response.json())
-    expect(health).toMatchObject({ ok: true, name: "BNyxCyber" })
+    expect(health).toMatchObject({ ok: true, name: "BNyxDeck" })
   })
 
   test("streams the upstream response through unchanged", async () => {
@@ -134,13 +134,13 @@ describe("BNyxCyber", () => {
 
     const gateway = serve({
       port: 0,
-      upstream: `http://127.0.0.1:${upstream.port}/bnyxcyber/`,
+      upstream: `http://127.0.0.1:${upstream.port}/bnyxdeck/`,
     })
     servers.push(gateway)
 
     const response = await fetch(`${gateway.url}/inference/openai/v1/models`).then(
       (response) => response.json() as Promise<{ path: string }>,
     )
-    expect(response.path).toBe("/bnyxcyber/inference/openai/v1/models")
+    expect(response.path).toBe("/bnyxdeck/inference/openai/v1/models")
   })
 })

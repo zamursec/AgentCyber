@@ -61,15 +61,15 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
 ) {
   const password = options.password
   if (!password) return yield* Effect.fail(new Error("Missing server password"))
-  // NyxCyber sends every model request through BNyCyber. Start it before providers build request URLs, and publish
-  // the real address in case its port differs from the default. `NYXCYBER_GATEWAY=off` keeps upstream URLs.
-  if (process.env.NYXCYBER_GATEWAY !== "off" && process.env.NODE_ENV !== "test" && typeof Bun !== "undefined")
+  // Nyxdeck sends every model request through BNyCyber. Start it before providers build request URLs, and publish
+  // the real address in case its port differs from the default. `NYXDECK_GATEWAY=off` keeps upstream URLs.
+  if (process.env.NYXDECK_GATEWAY !== "off" && process.env.NODE_ENV !== "test" && typeof Bun !== "undefined")
     yield* Effect.promise(async () => {
-      const { ensureGateway } = await import("@zamur/bnyxcyber")
+      const { ensureGateway } = await import("@zamur/bnyxdeck")
       const gateway = await ensureGateway({
         userAgent: `opencode/${options.app?.channel ?? "prod"}/${options.app?.version ?? "unknown"}/${options.app?.name ?? "cli"}`,
       })
-      process.env.NYXCYBER_GATEWAY_URL = gateway.url
+      process.env.NYXDECK_GATEWAY_URL = gateway.url
     })
   const hostname = options.hostname ?? "127.0.0.1"
   const port = Option.fromNullishOr(options.port)

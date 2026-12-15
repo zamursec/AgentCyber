@@ -70,13 +70,13 @@ const LoginParams = {
   ),
 }
 
-const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME : "nyxcyber", {
-  description: "NyxCyber command line interface",
+const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME : "nyxdeck", {
+  description: "Nyxdeck command line interface",
   params: {
     ...ServerParams,
     ...PermissionParams,
     directory: Argument.String("directory").pipe(
-      Argument.withDescription("Directory to start NyxCyber in"),
+      Argument.withDescription("Directory to start Nyxdeck in"),
       Argument.optional,
     ),
     continue: Flag.Boolean("continue").pipe(
@@ -93,7 +93,7 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
   },
   commands: [
     Spec.make("upgrade", {
-      description: "Update NyxCyber from its source repository",
+      description: "Update Nyxdeck from its source repository",
       aliases: ["update"],
       params: {
         target: Argument.String("target").pipe(
@@ -108,7 +108,7 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
       },
     }),
     Spec.make("uninstall", {
-      description: "Uninstall NyxCyber, keeping session data, configuration, and state",
+      description: "Uninstall Nyxdeck, keeping session data, configuration, and state",
       params: {
         dryRun: Flag.Boolean("dry-run").pipe(
           Flag.withDescription("Show what would be removed without removing"),
@@ -418,7 +418,7 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
       },
     }),
     Spec.make("run", {
-      description: "Run NyxCyber with a message",
+      description: "Run Nyxdeck with a message",
       globalFlags: ServerFlags,
       params: {
         message: Argument.String("message").pipe(

@@ -3,8 +3,8 @@
  * Collects the compiled CLI binaries in dist/ into release assets.
  *
  * Output, in dist/assets:
- *   nyxcyber-<target>.tar.gz   linux targets
- *   nyxcyber-<target>.zip      darwin and windows targets
+ *   nyxdeck-<target>.tar.gz   linux targets
+ *   nyxdeck-<target>.zip      darwin and windows targets
  *   SHA256SUMS                 checksums for every asset
  *
  * The installer (`./install`) downloads these by exact name from GitHub Releases, so the
@@ -20,10 +20,10 @@ const out = path.join(dist, "assets")
 
 if (!existsSync(dist)) throw new Error(`No build output in ${dist}. Run \`bun run build\` first.`)
 
-const targets = [...new Bun.Glob("zamursec-*/bin/*").scanSync({ cwd: dist })]
+const targets = [...new Bun.Glob("nyxdeck-*/bin/*").scanSync({ cwd: dist })]
   .map((entry) => entry.split("/")[0])
-  .filter((name): name is string => Boolean(name) && name.startsWith("zamursec-"))
-  .map((name) => name.slice("zamursec-".length))
+  .filter((name): name is string => Boolean(name) && name.startsWith("nyxdeck-"))
+  .map((name) => name.slice("nyxdeck-".length))
   .sort()
 
 if (!targets.length) throw new Error(`No targets found in ${dist}`)
@@ -33,8 +33,8 @@ await mkdir(out, { recursive: true })
 
 const assets: string[] = []
 for (const target of targets) {
-  const executable = target.startsWith("windows-") ? "opencode.exe" : "opencode"
-  const source = path.join(dist, `zamursec-${target}`, "bin", executable)
+  const executable = target.startsWith("windows-") ? "nyxdeck.exe" : "nyxdeck"
+  const source = path.join(dist, `nyxdeck-${target}`, "bin", executable)
   if (!existsSync(source) || (await Bun.file(source).size) === 0) throw new Error(`Missing binary: ${source}`)
 
   // GitHub artifact uploads lose the execute bit; fixed timestamps keep rebuilds reproducible.
@@ -42,7 +42,7 @@ for (const target of targets) {
   await utimes(source, new Date("1980-01-01T00:00:00Z"), new Date("1980-01-01T00:00:00Z"))
 
   const linux = target.startsWith("linux-")
-  const asset = path.join(out, `nyxcyber-${target}.${linux ? "tar.gz" : "zip"}`)
+  const asset = path.join(out, `nyxdeck-${target}.${linux ? "tar.gz" : "zip"}`)
   await rm(asset, { force: true })
 
   if (linux) {

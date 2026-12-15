@@ -1,24 +1,22 @@
-NyxCyber develop zamur
+Nyxdeck
 Copyright (c) 2026 zamur
 
-This product is a source fork of OpenCode.
+Nyxdeck is distributed under the MIT License. See LICENSE.
 
-OpenCode
+This distribution contains code from the following MIT-licensed projects.
+Their copyright notices are reproduced here as the license requires.
+
+--------------------------------------------------------------------------
+opencode
 Copyright (c) 2025 opencode
 https://github.com/anomalyco/opencode
-Licensed under the MIT License. See LICENSE.
+Licensed under the MIT License.
 
-The fork keeps the upstream MIT license and copyright notice. Changes made for
-NyxCyber include:
+Modifications for Nyxdeck include rebranding, a green operator theme, a
+red-team oriented default experience, nyxdeck-scoped state directories, the
+BNyxDeck request gateway under packages/bnyxdeck, and an installer plus
+release pipeline that publish binaries from this repository.
 
-- Rebranding the package (`zamursec`), CLI (`nyxcyber`) and user-facing display
-  name ("NyxCyber develop zamur"), including TUI titles and wordmarks.
-- Moving global state, configuration and cache paths from `opencode` to
-  `nyxcyber`.
-- Adding the BNyCyber request gateway (`packages/bnyxcyber`) and rewriting
-  OpenCode-hosted model base URLs to that gateway at runtime.
-- Disabling the upstream self-updater so this fork updates from its own
-  repository.
-
-NyxCyber is not affiliated with, endorsed by, or supported by the OpenCode
-team. OpenCode and its marks belong to their respective owners.
+Third-party packages bundled at build time keep their own licenses; see the
+dependency manifests under packages/ and the license text shipped by each
+package.

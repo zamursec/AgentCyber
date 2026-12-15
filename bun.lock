@@ -108,11 +108,11 @@
         "vite-plugin-solid": "2.11.14",
       },
     },
-    "packages/bnyxcyber": {
-      "name": "@zamur/bnyxcyber",
-      "version": "0.1.0",
+    "packages/bnyxdeck": {
+      "name": "@zamur/bnyxdeck",
+      "version": "0.2.0",
       "bin": {
-        "bnyxcyber": "./src/cli.ts",
+        "bnyxdeck": "./src/cli.ts",
       },
       "devDependencies": {
         "@tsconfig/bun": "catalog:",
@@ -122,9 +122,9 @@
     },
     "packages/cli": {
       "name": "zamursec",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "bin": {
-        "nyxcyber": "./bin/nyxcyber.cjs",
+        "nyxdeck": "./bin/nyxdeck.cjs",
       },
       "dependencies": {
         "@agentclientprotocol/sdk": "1.6.0",
@@ -786,7 +786,7 @@
         "@opencode/schema": "workspace:*",
         "@opencode/simulation": "workspace:*",
         "@opencode/util": "workspace:*",
-        "@zamur/bnyxcyber": "workspace:*",
+        "@zamur/bnyxdeck": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
@@ -2718,7 +2718,7 @@
 
     "@yuuang/ffi-rs-win32-x64-msvc": ["@yuuang/ffi-rs-win32-x64-msvc@1.3.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ZL5MJ76n2rjwGo26kCWW7wK6QT/cee00Rx8pfW79pz6vM6jqfhoE7zTnwFiw4aOQUes9+HUc5DeeJ3z+Vb9oLg=="],
 
-    "@zamur/bnyxcyber": ["@zamur/bnyxcyber@workspace:packages/bnyxcyber"],
+    "@zamur/bnyxdeck": ["@zamur/bnyxdeck@workspace:packages/bnyxdeck"],
 
     "@zip.js/zip.js": ["@zip.js/zip.js@2.7.62", "", {}, "sha512-OaLvZ8j4gCkLn048ypkZu29KX30r8/OfFF2w4Jo5WXFr+J04J+lzJ5TKZBVgFXhlvSkqNFQdfnY1Q8TMTCyBVA=="],
 
