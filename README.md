@@ -42,6 +42,8 @@ payload drafts, fuzzing harnesses, and diff-ready patches.
 - **Local request gateway** — free hosted models are reached through `BNyxDeck` on `127.0.0.1:4090`, not by
   pointing the client at a remote host directly.
 - **Offline-friendly** — sessions, credentials, and state stay under `~/.nyxdeck`.
+- **Red-team skills built in** — the agent already knows recon, web testing, source audit, and reporting
+  workflows; ask it to test something and it follows them.
 - **One binary per platform** — Linux (glibc/musl, x64/arm64), macOS (Intel/Apple Silicon), Windows.
 
 ## Install
@@ -104,6 +106,26 @@ bun run gateway                    # run the BNyxDeck gateway alone
 <p align="center"><img src="docs/assets/gateway.png" alt="BNyxDeck gateway and model list" width="78%" /></p>
 
 <p align="center"><sub>the local gateway, its health check, and the models it serves</sub></p>
+
+## Red-team skills
+
+Nyxdeck ships with offensive-security skills, so "test this app" already has a
+method behind it. They load automatically, or you can invoke them by name.
+
+| Skill | What it adds |
+| --- | --- |
+| `redteam` | Engagement workflow: scope and authorization, recon → map → hypothesize → validate → chain → document, rules of engagement |
+| `recon` | Passive OSINT, subdomain and certificate transparency, `nmap` service scans, web fingerprinting, content discovery |
+| `webapp` | Auth and session flaws, IDOR and access-control bypasses, SQLi, XSS, SSTI, SSRF, command injection, traversal, XXE, uploads, race conditions |
+| `codeaudit` | Source review: entry points, taint from sources to sinks, authorization, crypto, secrets, dependency CVEs |
+| `engagement-report` | Deliverables: pentest report, bug-bounty submission, red-team debrief, with CVSS severity and evidence |
+
+Add your own by dropping a `SKILL.md` into `.opencode/skills/<name>/` (project) or
+`~/.config/nyxdeck/skills/<name>/` (global), or by listing a directory or URL under `skills` in your config:
+
+```sh
+nyxdeck          # then: /skills to see what is loaded
+```
 
 ## Platforms
 
