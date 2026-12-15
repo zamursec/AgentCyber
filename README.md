@@ -58,7 +58,7 @@ nyxdeck
 Pin a release, or install a binary you built yourself:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/zamursec/AgentCyber/main/install | bash -s -- --version 0.3.2
+curl -fsSL https://raw.githubusercontent.com/zamursec/AgentCyber/main/install | bash -s -- --version 0.3.3
 ./install --binary ./packages/cli/dist/nyxdeck-linux-arm64/bin/nyxdeck
 ```
 
