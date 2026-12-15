@@ -345,7 +345,7 @@ main() {
     say "  ${CYAN}export PATH=\"$INSTALL_DIR:\$PATH\"${NC}"
     say ""
     if [[ -d "$HOME/.nyxcyber" ]]; then
-        say "${MUTED}Nyxdeck replaces the earlier nyxcyber build; ~/.nyxcyber is no longer used and can be deleted.${NC}"
+        say "${MUTED}The earlier nyxcyber install is replaced; ~/.nyxcyber can be deleted.${NC}"
         say ""
     fi
 }

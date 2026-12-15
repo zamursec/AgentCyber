@@ -97,16 +97,13 @@ bun run gateway                    # run the BNyxDeck gateway alone
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td width="58%"><img src="docs/assets/tui.png" alt="Nyxdeck TUI" /></td>
-    <td width="42%"><img src="docs/assets/gateway.png" alt="BNyxDeck gateway and model list" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>the workbench: NYX DECK, phantom green, target-first composer</sub></td>
-    <td align="center"><sub>the local gateway, its health check, and the models it serves</sub></td>
-  </tr>
-</table>
+<img src="docs/assets/tui.png" alt="Nyxdeck TUI" width="100%" />
+
+<p align="center"><sub>the workbench: NYX DECK, phantom green, target-first composer</sub></p>
+
+<p align="center"><img src="docs/assets/gateway.png" alt="BNyxDeck gateway and model list" width="78%" /></p>
+
+<p align="center"><sub>the local gateway, its health check, and the models it serves</sub></p>
 
 ## Platforms
 
