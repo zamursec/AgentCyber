@@ -49,8 +49,6 @@ curl -fsSL https://raw.githubusercontent.com/zamursec/AgentCyber/main/install | 
 The installer picks the right archive automatically (glibc vs musl, AVX2 baseline, arm64 vs x64) and prints clear
 instructions when a platform cannot be supported natively.
 
-<img src="docs/assets/install.png" alt="NyxCyber installer output" width="100%" />
-
 ## From source
 
 Requires [Bun](https://bun.sh) 1.4.4 or newer.
