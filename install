@@ -344,6 +344,10 @@ main() {
     say "New shells pick up ${CYAN}$INSTALL_DIR${NC} automatically; for this one run:"
     say "  ${CYAN}export PATH=\"$INSTALL_DIR:\$PATH\"${NC}"
     say ""
+    if [[ -d "$HOME/.nyxcyber" ]]; then
+        say "${MUTED}Nyxdeck replaces the earlier nyxcyber build; ~/.nyxcyber is no longer used and can be deleted.${NC}"
+        say ""
+    fi
 }
 
 main
