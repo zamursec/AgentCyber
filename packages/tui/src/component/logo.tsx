@@ -1,9 +1,9 @@
 import { RGBA, TextAttributes } from "@opentui/core"
-import { For, type JSX } from "solid-js"
+import { For, Show, type JSX } from "solid-js"
 import { useTerminalDimensions } from "@opentui/solid"
 import { useTheme } from "../context/theme"
 import { tint } from "../theme/color"
-import { go, logo } from "../logo"
+import { go, logo, spider } from "../logo"
 
 export function Logo() {
   const theme = useTheme()
@@ -49,8 +49,18 @@ export function Logo() {
     })
   }
 
+  // The widow needs vertical room the composer also wants; small terminals keep the wordmark only.
+  const showSpider = () => dimensions().height >= 30 && dimensions().width >= 44
+
   return (
-    <box>
+    <box alignItems="center">
+      <Show when={showSpider()}>
+        <box flexDirection="column" marginBottom={1}>
+          <For each={spider}>
+            {(line) => <box flexDirection="row">{renderLine(line, theme.text.base, true)}</box>}
+          </For>
+        </box>
+      </Show>
       {dimensions().height < 12 ? null : dimensions().width < 22 ? (
         <For each={go.right.slice(1)}>
           {(line) => <box flexDirection="row">{renderLine(line, theme.text.base, true)}</box>}
