@@ -6,10 +6,13 @@ import { onCleanup } from "solid-js"
 /** `onClose` returns to the caller, e.g. Settings, instead of closing every dialog. */
 export function DialogThemeList(props: { onClose?: () => void }) {
   const themes = useThemes()
+  // Bundled palettes keep their historical config IDs; the picker shows the Nyxdeck names.
+  const label = (name: string) =>
+    name === "opencode" ? "nyxdeck-classic" : name === "opencode-classic" ? "nyxdeck-legacy" : name
   const options = Object.keys(themes.all())
-    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
+    .sort((a, b) => label(a).localeCompare(label(b), undefined, { sensitivity: "base" }))
     .map((value) => ({
-      title: value,
+      title: label(value),
       value: value,
     }))
   const dialog = useDialog()
