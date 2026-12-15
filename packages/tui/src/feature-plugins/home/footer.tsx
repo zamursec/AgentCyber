@@ -92,11 +92,13 @@ function View(props: { context: Plugin.Context }) {
       >
         <Mcp context={props.context} />
         <Plugins context={props.context} />
+        <Show when={visibility().mcpCommand}>
+          <text fg={props.context.theme.text.muted}>/login</text>
+        </Show>
         <Slot path="home.footer.status" />
         <box flexGrow={1} />
         <Show when={visibility().version}>
-          <box flexShrink={0} gap={1} flexDirection="row">
-            <text fg={props.context.theme.text.base}>▰ NYXDECK</text>
+          <box flexShrink={0}>
             <text fg={props.context.theme.text.muted}>{props.context.app.version} · Zamur Developer</text>
           </box>
         </Show>
