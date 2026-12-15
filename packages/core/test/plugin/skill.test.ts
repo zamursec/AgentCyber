@@ -60,11 +60,16 @@ describe("SkillPlugin.Plugin", () => {
           id: "report",
           name: "Report",
           path: "skill://report/SKILL.md",
-          description: expect.stringContaining("opencode issue"),
+          description: expect.stringContaining("Nyxdeck issue"),
         }),
       )
-      expect(report?.content).toContain("- opencode version: 1.2.3")
+      expect(report?.content).toContain("- nyxdeck version: 1.2.3")
       expect(report?.content).toContain("- install/channel: beta")
+      for (const id of ["redteam", "recon", "webapp", "codeaudit", "engagement-report"]) {
+        expect(skills).toContainEqual(
+          expect.objectContaining({ id, path: `skill://${id}/SKILL.md`, description: expect.any(String) }),
+        )
+      }
     }),
   )
 

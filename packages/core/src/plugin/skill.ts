@@ -15,15 +15,59 @@ import os from "os"
 import opencodeContent from "./skill/opencode.md" with { type: "text" }
 import reportContent from "./skill/report.md" with { type: "text" }
 import apiContent from "./skill/opencode-api.md" with { type: "text" }
+import redteamContent from "./skill/redteam.md" with { type: "text" }
+import reconContent from "./skill/recon.md" with { type: "text" }
+import webappContent from "./skill/webapp.md" with { type: "text" }
+import codeauditContent from "./skill/codeaudit.md" with { type: "text" }
+import engagementReportContent from "./skill/engagement-report.md" with { type: "text" }
 import { files } from "./skill/opencode/api.js"
 
 export const OpencodeContent = opencodeContent
 export const ReportContent = reportContent
 
+/** The offensive-security skills every build carries, so the agent knows how to test when asked. */
+export const redteamSkills = [
+  {
+    id: "redteam",
+    name: "Red Team",
+    description:
+      "Use for authorized offensive-security engagements: scoping and rules of engagement, recon, hypothesis-driven exploitation, evidence handling, and handoff. Pairs with the recon, webapp, codeaudit and engagement-report skills.",
+    content: redteamContent,
+  },
+  {
+    id: "recon",
+    name: "Recon",
+    description:
+      "Use to map a target before testing: passive OSINT, subdomain and certificate transparency, port and service scanning with nmap, web fingerprinting, and content discovery, staying inside the agreed scope and rate limits.",
+    content: reconContent,
+  },
+  {
+    id: "webapp",
+    name: "Web App Testing",
+    description:
+      "Use when testing a web application or API for vulnerabilities: authentication and session flaws, IDOR and access-control bypasses, SQLi, XSS, SSTI, SSRF, command injection, path traversal, XXE, uploads, and business-logic bugs.",
+    content: webappContent,
+  },
+  {
+    id: "codeaudit",
+    name: "Code Audit",
+    description:
+      "Use to review a codebase for security defects: map entry points, track tainted input from sources to sinks, check authorization and crypto, hunt committed secrets and vulnerable dependencies, and write reproducible findings.",
+    content: codeauditContent,
+  },
+  {
+    id: "engagement-report",
+    name: "Engagement Report",
+    description:
+      "Use to turn confirmed findings into a deliverable: pentest report, bug-bounty submission, or red-team debrief, with CVSS severity, reproduction steps, evidence, remediation, and redaction.",
+    content: engagementReportContent,
+  },
+] as const
+
 export const OpencodeDescription =
   "Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase. Also use it for OpenCode agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
 const REPORT_DESCRIPTION =
-  "Use when the user wants to report an opencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
+  "Use when the user wants to report a Nyxdeck issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
 
 export const Plugin = define({
   id: "opencode.skill",
@@ -57,6 +101,17 @@ export const Plugin = define({
           content: reportContent,
         }),
       )
+      for (const item of redteamSkills) {
+        editor.add(
+          Skill.Info.make({
+            id: Skill.ID.make(item.id),
+            name: Skill.Name.make(item.name),
+            description: item.description,
+            path: AbsolutePath.make(`skill://${item.id}/SKILL.md`),
+            content: item.content,
+          }),
+        )
+      }
     })
   }),
 })
@@ -75,7 +130,7 @@ const reportContentWithDiagnostics = Effect.fn("SkillPlugin.reportContentWithDia
     "",
     "These values were captured when the built-in report skill was registered. Verify them before publishing.",
     "",
-    `- opencode version: ${app.version}`,
+    `- nyxdeck version: ${app.version}`,
     `- install/channel: ${app.channel}`,
     `- OS: ${os.type()} ${os.release()} (${os.platform()} ${os.arch()}${emulated ? ", emulated on ARM64" : ""})`,
     `- Terminal: ${terminal()}`,
