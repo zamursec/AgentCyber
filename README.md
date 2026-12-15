@@ -235,7 +235,7 @@ Pushing a tag builds all twelve targets on GitHub Actions, packages the archives
 
 ```sh
 git tag v0.2.0
-git push origin v0.2.0
+git push origin v0.3.0
 ```
 
 The same workflow can be started by hand from the Actions tab (`release` → **Run workflow**).
@@ -254,4 +254,4 @@ verbatim as their licenses require.
 
 ---
 
-<sub>Nyxdeck — dibuat untuk zamur. Gunakan hanya pada sistem yang kamu punya izin untuk uji.</sub>
+<sub>Nyxdeck by Zamur Developer. Gunakan hanya pada sistem yang kamu punya izin untuk uji.</sub>

@@ -105,7 +105,10 @@ export function Home() {
           <Logo />
         </box>
         <box height={1} flexShrink={0} />
-        <text fg={theme.text.muted}>red team workbench</text>
+        <text fg={theme.text.muted}>
+          red team workbench
+          <span style={{ fg: theme.text.base }}> · Zamur Developer</span>
+        </text>
         <box height={1} flexShrink={0} />
         <UpdateNotification width={logoWidth()} />
         <box width="100%" maxWidth={75} zIndex={1000} paddingTop={1} flexShrink={0} position="relative">
