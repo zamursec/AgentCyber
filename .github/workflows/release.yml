@@ -72,6 +72,8 @@ jobs:
         env:
           OPENCODE_VERSION: ${{ steps.version.outputs.version }}
           OPENCODE_CHANNEL: main
+          # Authenticates the Bun release lookup; anonymous calls from shared runners hit the rate limit.
+          GH_TOKEN: ${{ github.token }}
         run: bun run build --skip-install
 
       - name: Collect release assets
