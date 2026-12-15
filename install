@@ -194,7 +194,7 @@ print_termux_help() {
 download() {
     local url="$1" dest="$2"
     if command -v curl >/dev/null 2>&1; then
-        curl -fL --retry 3 --connect-timeout 15 -o "$dest" "$url"
+        curl -fL --progress-bar --retry 3 --connect-timeout 15 -o "$dest" "$url"
     elif command -v wget >/dev/null 2>&1; then
         wget -q -O "$dest" "$url"
     else
@@ -230,7 +230,7 @@ install_from_release() {
     fi
 
     tmpdir=$(mktemp -d)
-    trap 'rm -rf "$tmpdir"' EXIT
+    trap 'rm -rf "${tmpdir:-}"' EXIT
 
     archive="$tmpdir/nyxcyber-$target.$ext"
     if ! download "$base/nyxcyber-$target.$ext" "$archive"; then
@@ -301,7 +301,9 @@ add_to_path() {
         touched=1
     done
 
-    [[ $touched -eq 0 ]] && say "Add this to your shell profile: ${CYAN}$line${NC}"
+    if [[ $touched -eq 0 ]]; then
+        say "Add this to your shell profile: ${CYAN}$line${NC}"
+    fi
 }
 
 # ---------------------------------------------------------------- main
