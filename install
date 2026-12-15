@@ -164,8 +164,9 @@ detect_target() {
 is_android() {
     [[ -n "${TERMUX_VERSION:-}" ]] && return 0
     [[ -d /data/data/com.termux/files/usr ]] && return 0
-    [[ -f /system/build.prop ]] && return 0
-    grep -qi "android" /proc/version 2>/dev/null && return 0
+    # A vendor Android kernel can be running a regular Linux distribution, so `uname -o` is the reliable
+    # signal here; /proc/version is not.
+    [[ "$(uname -o 2>/dev/null)" == "Android" ]] && return 0
     return 1
 }
 
