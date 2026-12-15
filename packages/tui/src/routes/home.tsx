@@ -94,27 +94,43 @@ export function Home() {
         paddingLeft={dimensions().width < 44 ? 1 : 2}
         paddingRight={dimensions().width < 44 ? 1 : 2}
       >
-        <box flexGrow={1} minHeight={0} />
-        <box height={3} minHeight={0} flexShrink={1} />
         <box
-          flexShrink={0}
-          onSizeChange={function () {
-            setLogoWidth(this.width)
-          }}
+          flexGrow={1}
+          width="100%"
+          maxWidth={94}
+          border={["top", "bottom", "left", "right"]}
+          borderColor={theme.border.base}
+          title=" nyxdeck "
+          titleColor={theme.text.muted}
+          titleAlignment="left"
+          flexDirection="column"
+          alignItems="center"
+          paddingLeft={dimensions().width < 44 ? 1 : 2}
+          paddingRight={dimensions().width < 44 ? 1 : 2}
+          paddingTop={1}
+          paddingBottom={1}
         >
-          <Logo />
+          <box flexGrow={1} minHeight={0} />
+          <box
+            flexShrink={0}
+            onSizeChange={function () {
+              setLogoWidth(this.width)
+            }}
+          >
+            <Logo />
+          </box>
+          <box height={1} flexShrink={0} />
+          <text fg={theme.text.muted}>
+            red team workbench
+            <span style={{ fg: theme.text.base }}> · Zamur Developer</span>
+          </text>
+          <box height={1} flexShrink={0} />
+          <UpdateNotification width={logoWidth()} />
+          <box width="100%" maxWidth={75} zIndex={1000} paddingTop={1} flexShrink={0} position="relative">
+            <Prompt ref={bind} placeholders={placeholder} disabled={forms().length > 0} />
+          </box>
+          <box flexGrow={1} minHeight={0} />
         </box>
-        <box height={1} flexShrink={0} />
-        <text fg={theme.text.muted}>
-          red team workbench
-          <span style={{ fg: theme.text.base }}> · Zamur Developer</span>
-        </text>
-        <box height={1} flexShrink={0} />
-        <UpdateNotification width={logoWidth()} />
-        <box width="100%" maxWidth={75} zIndex={1000} paddingTop={1} flexShrink={0} position="relative">
-          <Prompt ref={bind} placeholders={placeholder} disabled={forms().length > 0} />
-        </box>
-        <box flexGrow={1} minHeight={0} />
       </box>
       <box width="100%" flexShrink={0}>
         <Slot path="home.footer" />

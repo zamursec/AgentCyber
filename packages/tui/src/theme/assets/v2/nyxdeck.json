@@ -9,8 +9,8 @@
       "red"
     ],
     "text": {
-      "base": "$hue.neutral.100",
-      "muted": "$hue.neutral.300",
+      "base": "#d8ffe9",
+      "muted": "#7fae93",
       "action": {
         "primary": {
           "base": "$text.base",
@@ -52,7 +52,7 @@
       }
     },
     "background": {
-      "base": "$hue.neutral.900",
+      "base": "#030806",
       "raised": {
         "base": "$hue.neutral.700",
         "high": "$hue.neutral.600",
@@ -91,7 +91,7 @@
       }
     },
     "border": {
-      "base": "#1f3a2a"
+      "base": "#2b6a49"
     },
     "scrollbar": {
       "base": "#2f5940"

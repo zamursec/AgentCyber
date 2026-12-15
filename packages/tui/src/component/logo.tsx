@@ -50,7 +50,7 @@ export function Logo() {
   }
 
   // The widow needs vertical room the composer also wants; small terminals keep the wordmark only.
-  const showSpider = () => dimensions().height >= 30 && dimensions().width >= 44
+  const showSpider = () => dimensions().height >= 34 && dimensions().width >= 44
 
   return (
     <box alignItems="center">
