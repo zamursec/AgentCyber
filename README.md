@@ -79,11 +79,11 @@ archive against the published `SHA256SUMS`.
 Requires [Bun](https://bun.sh) 1.4.4 or newer.
 
 ```sh
-git clone https://github.com/zamursec/AgentCyber.git AgentCyber
-cd AgentCyber
-bun install
-bun run nyxdeck
+git clone https://github.com/zamursec/AgentCyber.git AgentCyber && cd AgentCyber && bun install && bun run nyxdeck
 ```
+
+Each `&&` keeps the next command from running when the previous one fails, and the whole line still
+works if your terminal pastes it without preserving line breaks.
 
 `bun run nyxdeck` runs the TypeScript sources in this checkout, so the TUI always matches the code you are editing.
 
@@ -94,6 +94,7 @@ bun run nyxdeck --version          # nyxdeck vlocal
 bun run nyxdeck models             # list the models this build offers
 bun run nyxdeck serve              # headless server: prints URL + password
 bun run nyxdeck auth               # connect an account when the free tier is used up
+bun run nyxdeck auth login         # sign in from the terminal (or /login inside the TUI)
 bun run gateway                    # run the BNyxDeck gateway alone
 ```
 
